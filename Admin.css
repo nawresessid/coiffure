@@ -1,0 +1,40 @@
+body {
+font-family: Arial;
+background: #fce4ec;
+padding: 20px;
+}
+
+h1, h2 {
+color: #ad1457;
+text-align: center;
+}
+
+input, select, button {
+padding: 8px;
+margin: 5px;
+}
+
+button {
+background: #ad1457;
+color: white;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+}
+
+ul {
+background: white;
+padding: 10px;
+border-radius: 10px;
+}
+
+table {
+width: 100%;
+background: white;
+margin-top: 10px;
+}
+
+td, th {
+padding: 8px;
+border-bottom: 1px solid #ddd;
+}

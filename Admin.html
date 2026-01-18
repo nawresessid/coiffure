@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gestion Coiffure</title>
+<link rel="stylesheet" href="Admin.css">
+</head>
+<body>
+
+<h1>👩‍💼 Espace Gérante</h1>
+
+<h2>➕ Ajouter service</h2>
+<input id="serviceName" placeholder="Nom service">
+<input id="servicePrice" placeholder="Prix">
+<button onclick="addService()">Ajouter</button>
+
+<h2>✏️ Modifier / Supprimer services</h2>
+<ul id="adminServices"></ul>
+
+<h2>📅 Planning</h2>
+<select id="filtre" onchange="afficherPlanning()">
+<option value="jour">Jour</option>
+<option value="semaine">Semaine</option>
+<option value="mois">Mois</option>
+</select>
+
+<table>
+<thead>
+<tr>
+<th>Cliente</th><th>Service</th><th>Date</th><th>Heure</th>
+</tr>
+</thead>
+<tbody id="planningBody"></tbody>
+</table>
+
+<a href="Accueil.html">⬅ Retour</a>
+<script>
+function afficherPlanningGerante() {
+    let rdvs = JSON.parse(localStorage.getItem("rendezvous")) || [];
+    let body = document.getElementById("planningBody");
+    body.innerHTML = "";
+
+    if(rdvs.length === 0) {
+      body.innerHTML = '<tr><td colspan="5">Aucun rendez-vous pour le moment</td></tr>';
+    }
+
+    rdvs.forEach((r, index) => {
+        body.innerHTML += `
+        <tr>
+            <td>${r.nom}</td>
+            <td>${r.service}</td>
+            <td>${r.date}</td>
+            <td>${r.heure}</td>
+            <td><button onclick="supprimerRdv(${index})">Supprimer</button></td>
+        </tr>
+        `;
+    });
+}
+
+function supprimerRdv(index) {
+    let rdvs = JSON.parse(localStorage.getItem("rendezvous"));
+    rdvs.splice(index, 1);
+    localStorage.setItem("rendezvous", JSON.stringify(rdvs));
+    afficherPlanningGerante();
+}
+
+window.onload = afficherPlanningGerante;
+</script>
+
+<script src="Admin.js"></script>
+</body>
+</html>
